@@ -3825,8 +3825,8 @@ export default function App() {
           <Route path="/turnkey-project/facial-serum-manufacturing-plant" element={<FacialSerumManufacturingDetailPage />} />
 
           <Route path="/turnkey-project/:projectSlug" element={<TurnkeyDetailPage />} />
-          <Route path="/machineries" element={<MachineriesPage machines={machines} categories={categories} subcategories={subcategories} sessionCache={sessionImageCache} loadError={machineLoadError} />} />
-          <Route path="/machineries/:machineSlug" element={<MachineDetailPage machines={machines} sessionCache={sessionImageCache} />} />
+          {/* <Route path="/machineries" element={<MachineriesPage machines={machines} categories={categories} subcategories={subcategories} sessionCache={sessionImageCache} loadError={machineLoadError} />} />
+          <Route path="/machineries/:machineSlug" element={<MachineDetailPage machines={machines} sessionCache={sessionImageCache} />} /> */}
           <Route path="/careers" element={<ContactPage scrollSection="careers" />} />
           <Route path="/carrier" element={<ContactPage scrollSection="careers" />} />
           <Route
