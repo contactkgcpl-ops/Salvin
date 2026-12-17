@@ -38,7 +38,7 @@ const STATIC_PATHS = [
   "/automation-technology",
   "/automation-technology/ai-grinding-technology",
   ...brochureProjects.map((p) => p.detailsPath),
-  "/machineries",
+  // "/machineries",
 ];
 const MACHINES_FETCH_URL = process.env.SITEMAP_MACHINES_JSON_URL || `${SITE_URL}/api/machines`;
 

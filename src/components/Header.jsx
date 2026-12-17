@@ -103,15 +103,21 @@ export default function Header({ isAdminAuthenticated, onAdminLogout }) {
               VERTICAL <span style={{ fontSize: "9px" }}>▼</span>
             </button>
             <div className="nav-dropdown-menu">
-              <NavLink to="/food-consultant" onClick={() => { setVerticalOpen(false); setMenuOpen(false); }}>
+              <a
+                href="https://www.kevalgandhi.com"
+                onClick={() => { setVerticalOpen(false); setMenuOpen(false); }}
+              >
                 Food Consultant
-              </NavLink>
+              </a>
               <NavLink to="/turnkey-project" onClick={() => { setVerticalOpen(false); setMenuOpen(false); }}>
                 Turnkey Project
               </NavLink>
-              <NavLink to="/supply-chain-consultant" onClick={() => { setVerticalOpen(false); setMenuOpen(false); }}>
+              <a
+                href="https://www.hikefnb.com"
+                onClick={() => { setVerticalOpen(false); setMenuOpen(false); }}
+              >
                 Supply Chain Consultant
-              </NavLink>
+              </a>
               <NavLink to="/contract-manufacturing-consultancy" onClick={() => { setVerticalOpen(false); setMenuOpen(false); }}>
                 Contract Manufacturing
               </NavLink>
@@ -167,7 +173,7 @@ export default function Header({ isAdminAuthenticated, onAdminLogout }) {
           </div>
 
           <NavLink to="/automation-technology" style={navLinkStyle} onClick={() => setMenuOpen(false)}>AUTOMATION &amp; TECH</NavLink>
-          <NavLink to="/machineries" style={navLinkStyle} onClick={() => setMenuOpen(false)}>MACHINERIES</NavLink>
+          {/* <NavLink to="/machineries" style={navLinkStyle} onClick={() => setMenuOpen(false)}>MACHINERIES</NavLink> */}
 
           <NavLink to="/blogs" style={navLinkStyle} onClick={() => setMenuOpen(false)}>BLOGS</NavLink>
           <NavLink to="/careers" style={navLinkStyle} onClick={() => setMenuOpen(false)}>CAREERS</NavLink>
