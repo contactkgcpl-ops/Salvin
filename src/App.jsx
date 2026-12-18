@@ -127,6 +127,7 @@ import BlogsPage from "./pages/blogs/BlogsPage";
 import BlogPostPage from "./pages/blogs/BlogPostPage";
 import AutomationTechnologyPage from "./pages/automation/AutomationTechnologyPage";
 import AIGrindingTechnologyDetailPage from "./pages/automation/AIGrindingTechnologyDetailPage";
+import CareersPage from "./pages/CareersPage";
 import InstantMixFrozenFoodDetailPage from "./pages/TurnkeyProject/components/InstantMixFrozenFoodDetailPage";
 import InstantNoodlesDetailPage from "./pages/TurnkeyProject/components/InstantNoodlesDetailPage";
 import ChikkiPluckingDetailPage from "./pages/TurnkeyProject/components/ChikkiPluckingDetailPage";
@@ -2982,176 +2983,111 @@ function ContactJourneySection() {
   );
 }
 
-const GOOGLE_RECRUITMENT_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf1phQaTHk9XxqrAPpq39A7DgDYowobQu7leXb64pyt8mb5ow/viewform?usp=header";
+const INQUIRY_EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+const INQUIRY_PHONE_REGEX = /^(\+91)?[6-9]\d{9}$/;
+const INQUIRY_NAME_REGEX = /^[a-zA-Z\s.'-]+$/;
 
-const jobListingsData = [
-  {
-    id: "assistant-md",
-    title: "Assistant to Managing Director",
-    type: "Full-Time",
-    summary: "Work directly alongside executive leadership to coordinate strategic business operations, high-level client relations, and inter-departmental execution.",
-    responsibilities: [
-      "Assist the Managing Director in daily operational tracking and priority task execution.",
-      "Draft strategic business proposals, meeting summaries, and performance reports.",
-      "Coordinate executive communication with clients, vendor partners, and project teams."
-    ],
-    requirements: [
-      "Degree in Business Administration, Management, or Engineering.",
-      "Exceptional English communication and presentation skills.",
-      "Proficiency in MS Office (Excel, Word, PowerPoint)."
-    ]
-  },
-  {
-    id: "purchase-executive",
-    title: "Purchase Executive",
-    type: "Full-Time",
-    summary: "Manage industrial equipment procurement, raw material sourcing, vendor negotiations, and purchase orders for turnkey manufacturing projects.",
-    responsibilities: [
-      "Source and evaluate vendors for food machinery, stainless steel components, and pneumatic parts.",
-      "Negotiate pricing, quality standards, and delivery schedules with equipment suppliers.",
-      "Issue Purchase Orders (POs) and track material inwarding with project teams."
-    ],
-    requirements: [
-      "Degree or Diploma in Engineering or Commerce / Supply Chain.",
-      "Good negotiation skills and familiarity with ERP/Excel procurement workflows.",
-      "Strong technical aptitude for industrial machinery specs."
-    ]
-  },
-  {
-    id: "project-coordinator",
-    title: "Project Coordinator",
-    type: "Full-Time",
-    summary: "Oversee and coordinate complete turnkey plant projects from technical design approval through fabrication and final site commissioning.",
-    responsibilities: [
-      "Act as technical point of contact between clients, design engineers, and site engineers.",
-      "Maintain project schedules, fabrication progress reports, and milestone tracking.",
-      "Coordinate factory acceptance testing (FAT) and dispatch logistics."
-    ],
-    requirements: [
-      "B.E. / B.Tech / Diploma in Mechanical, Electrical, Chemical, or Industrial Engineering.",
-      "Strong understanding of turnkey manufacturing project life cycles.",
-      "Excellent multitasking and communication abilities."
-    ]
-  },
-  {
-    id: "back-office-executive",
-    title: "Back Office Executive",
-    type: "Full-Time",
-    summary: "Handle core administrative workflows, client query routing, documentation management, and internal operational coordination.",
-    responsibilities: [
-      "Manage incoming sales & technical inquiries and assign leads into CRM.",
-      "Prepare formal commercial quotations, proforma invoices, and business correspondence.",
-      "Maintain centralized digital archives, project files, and office records."
-    ],
-    requirements: [
-      "Bachelor's degree in any discipline (B.Com, BBA, B.Sc, BA, BCA).",
-      "Good command over English, Gujarati, and Hindi.",
-      "Proficiency in MS Excel, Word, and email management."
-    ]
-  },
-  {
-    id: "data-analyst",
-    title: "Data Analyst",
-    type: "Full-Time",
-    summary: "Turn complex industrial operational data, sales metrics, supply chain analytics, and plant efficiency metrics into intuitive business dashboards.",
-    responsibilities: [
-      "Analyze operational data across machinery manufacturing and sales funnels.",
-      "Build and maintain interactive analytics dashboards (Excel / Power BI / Python).",
-      "Perform trend analysis, cost variance modeling, and inventory forecasting."
-    ],
-    requirements: [
-      "Degree in Data Science, Statistics, Computer Science, or Engineering.",
-      "Strong skills in SQL, Excel (Advanced), and Data Visualization.",
-      "Structured problem-solving approach and analytical mindset."
-    ]
-  },
-  {
-    id: "software-developer",
-    title: "Software Developer",
-    type: "Full-Time",
-    summary: "Develop and maintain next-generation web applications, internal automation software, AI integration modules, and client platforms.",
-    responsibilities: [
-      "Build modern, responsive web user interfaces using React.js and modern CSS.",
-      "Develop and integrate REST APIs, backend services, and internal automation tools.",
-      "Maintain high code quality and optimize application performance."
-    ],
-    requirements: [
-      "B.E. / B.Tech in CS / IT, BCA / MCA, or equivalent software experience.",
-      "Proficiency in JavaScript / TypeScript, React.js, and HTML/CSS.",
-      "Eagerness to build real-world industrial software applications."
-    ]
+function validateInquiryField(field, rawValue) {
+  const value = (rawValue || "").trim();
+
+  if (field === "name") {
+    if (!value) return "Full name is required.";
+    if (value.length < 2) return "Full name must be at least 2 characters.";
+    if (value.length > 80) return "Full name must be 80 characters or fewer.";
+    if (!INQUIRY_NAME_REGEX.test(value)) return "Full name can only contain letters, spaces, and basic punctuation (. ' -).";
+    return "";
   }
-];
 
-function ContactPage({ scrollSection }) {
-  const location = useLocation();
-  const [state, setState] = useState({ submitting: false, succeeded: false, error: null });
-  const [activeJobModal, setActiveJobModal] = useState(null);
+  if (field === "email") {
+    if (!value) return "Email address is required.";
+    if (!INQUIRY_EMAIL_REGEX.test(value)) return "Please enter a valid email address (e.g. name@domain.com).";
+    return "";
+  }
 
-  React.useEffect(() => {
-    if (
-      scrollSection === "careers" ||
-      location.hash === "#careers" ||
-      location.pathname === "/careers" ||
-      location.pathname === "/carrier"
-    ) {
-      setTimeout(() => {
-        const careersElem = document.getElementById("careers");
-        if (careersElem) {
-          careersElem.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 100);
+  if (field === "phone") {
+    if (!value) return "Phone number is required.";
+    const cleanPhone = value.replace(/[\s\-()]/g, "");
+    if (!INQUIRY_PHONE_REGEX.test(cleanPhone)) {
+      return "Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9 (optional +91).";
     }
-  }, [location, scrollSection]);
+    return "";
+  }
 
-  React.useEffect(() => {
-    if (activeJobModal) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
+  if (field === "message") {
+    if (!value) return "Please describe your requirement.";
+    if (value.length < 10) return "Please enter at least 10 characters describing your requirement.";
+    if (value.length > 1000) return "Requirement description must be 1000 characters or fewer.";
+    return "";
+  }
+
+  return "";
+}
+
+function ContactPage() {
+  const [formValues, setFormValues] = useState({ name: "", email: "", phone: "", message: "" });
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [touched, setTouched] = useState({});
+  const [state, setState] = useState({ succeeded: false, whatsappUrl: "" });
+
+  const handleFieldChange = (e) => {
+    const { name, value } = e.target;
+    setFormValues((prev) => ({ ...prev, [name]: value }));
+    if (state.succeeded) {
+      setState({ succeeded: false, whatsappUrl: "" });
     }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [activeJobModal]);
+    if (touched[name]) {
+      const error = validateInquiryField(name, value);
+      setFieldErrors((prev) => ({ ...prev, [name]: error }));
+    }
+  };
 
-  const handleSubmit = async (e) => {
+  const handleFieldBlur = (e) => {
+    const { name, value } = e.target;
+    setTouched((prev) => ({ ...prev, [name]: true }));
+    const error = validateInquiryField(name, value);
+    setFieldErrors((prev) => ({ ...prev, [name]: error }));
+  };
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-    const formData = new FormData(e.target);
-    const data = Object.fromEntries(formData.entries());
 
-    const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    const PHONE_REGEX = /^(\+91[\-\s]?)?[6-9]\d{9}$/;
+    const nextErrors = {
+      name: validateInquiryField("name", formValues.name),
+      email: validateInquiryField("email", formValues.email),
+      phone: validateInquiryField("phone", formValues.phone),
+      message: validateInquiryField("message", formValues.message)
+    };
 
-    if (!data.email || !EMAIL_REGEX.test(data.email.trim())) {
-      setState({ submitting: false, succeeded: false, error: "Please enter a valid email address (e.g. name@domain.com)." });
+    setTouched({ name: true, email: true, phone: true, message: true });
+    setFieldErrors(nextErrors);
+
+    const hasError = Object.values(nextErrors).some(Boolean);
+    if (hasError) {
+      setState({ succeeded: false, whatsappUrl: "" });
       return;
     }
 
-    const cleanPhone = (data.phone || "").trim().replace(/[\s\-]/g, '');
-    if (!data.phone || !PHONE_REGEX.test(cleanPhone)) {
-      setState({ submitting: false, succeeded: false, error: "Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9." });
-      return;
-    }
+    const name = formValues.name.trim();
+    const email = formValues.email.trim();
+    const phone = formValues.phone.trim();
+    const message = formValues.message.trim();
 
-    setState({ submitting: true, succeeded: false, error: null });
+    const whatsappText = [
+      "Hello Salvin Industries, I would like to submit an inquiry:",
+      "",
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone}`,
+      `Requirement: ${message}`
+    ].join("\n");
 
-    try {
-      const response = await fetch("https://formspree.io/f/mlgpkkjj", {
-        method: "POST",
-        body: JSON.stringify(data),
-        headers: { "Accept": "application/json", "Content-Type": "application/json" }
-      });
-      if (response.ok) {
-        setState({ submitting: false, succeeded: true, error: null });
-        e.target.reset();
-      } else {
-        const result = await response.json();
-        setState({ submitting: false, succeeded: false, error: result.error || "Something went wrong." });
-      }
-    } catch (err) {
-      setState({ submitting: false, succeeded: false, error: "Network error. Please try again." });
-    }
+    const whatsappUrl = `https://wa.me/919023979663?text=${encodeURIComponent(whatsappText)}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+    setState({ succeeded: true, whatsappUrl });
+    setFormValues({ name: "", email: "", phone: "", message: "" });
+    setFieldErrors({});
+    setTouched({});
   };
 
   return (
@@ -3177,30 +3113,116 @@ function ContactPage({ scrollSection }) {
           <div className="inquiry-grid">
             {/* Form */}
             <div className="inquiry-form-wrapper">
-              <form className="inquiry-form" onSubmit={handleSubmit}>
-                <div className="input-group">
-                  <span className="input-icon">
-                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                  </span>
-                  <input type="text" name="name" placeholder="Full Name" required />
+              <form className="inquiry-form" onSubmit={handleSubmit} noValidate>
+                <div className="form-field-wrap">
+                  <div className={`input-group${fieldErrors.name ? " has-error" : ""}`}>
+                    <span className="input-icon">
+                      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </span>
+                    <input
+                      type="text"
+                      name="name"
+                      placeholder="Full Name"
+                      value={formValues.name}
+                      onChange={handleFieldChange}
+                      onBlur={handleFieldBlur}
+                      aria-invalid={Boolean(fieldErrors.name)}
+                      aria-describedby={fieldErrors.name ? "inquiry-name-error" : undefined}
+                      required
+                    />
+                  </div>
+                  {fieldErrors.name && (
+                    <span id="inquiry-name-error" className="field-error-msg" role="alert">
+                      {fieldErrors.name}
+                    </span>
+                  )}
                 </div>
-                <div className="input-group">
-                  <input type="email" name="email" placeholder="Email Address" required />
+
+                <div className="form-field-wrap">
+                  <div className={`input-group${fieldErrors.email ? " has-error" : ""}`}>
+                    <span className="input-icon">
+                      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    </span>
+                    <input
+                      type="email"
+                      name="email"
+                      placeholder="Email Address"
+                      value={formValues.email}
+                      onChange={handleFieldChange}
+                      onBlur={handleFieldBlur}
+                      aria-invalid={Boolean(fieldErrors.email)}
+                      aria-describedby={fieldErrors.email ? "inquiry-email-error" : undefined}
+                      required
+                    />
+                  </div>
+                  {fieldErrors.email && (
+                    <span id="inquiry-email-error" className="field-error-msg" role="alert">
+                      {fieldErrors.email}
+                    </span>
+                  )}
                 </div>
-                <div className="input-group">
-                  <span className="input-icon">
-                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  </span>
-                  <input type="tel" name="phone" placeholder="Phone Number" required />
+
+                <div className="form-field-wrap">
+                  <div className={`input-group${fieldErrors.phone ? " has-error" : ""}`}>
+                    <span className="input-icon">
+                      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    </span>
+                    <input
+                      type="tel"
+                      name="phone"
+                      placeholder="Phone Number (10-digit mobile)"
+                      value={formValues.phone}
+                      onChange={handleFieldChange}
+                      onBlur={handleFieldBlur}
+                      aria-invalid={Boolean(fieldErrors.phone)}
+                      aria-describedby={fieldErrors.phone ? "inquiry-phone-error" : undefined}
+                      required
+                    />
+                  </div>
+                  {fieldErrors.phone && (
+                    <span id="inquiry-phone-error" className="field-error-msg" role="alert">
+                      {fieldErrors.phone}
+                    </span>
+                  )}
                 </div>
-                <div className="input-group">
-                  <textarea name="message" rows="4" placeholder="Describe your requirement..." required></textarea>
+
+                <div className="form-field-wrap">
+                  <div className={`input-group${fieldErrors.message ? " has-error" : ""}`}>
+                    <textarea
+                      name="message"
+                      rows="4"
+                      placeholder="Describe your requirement (min 10 characters)..."
+                      value={formValues.message}
+                      onChange={handleFieldChange}
+                      onBlur={handleFieldBlur}
+                      aria-invalid={Boolean(fieldErrors.message)}
+                      aria-describedby={fieldErrors.message ? "inquiry-message-error" : undefined}
+                      required
+                    ></textarea>
+                  </div>
+                  {fieldErrors.message && (
+                    <span id="inquiry-message-error" className="field-error-msg" role="alert">
+                      {fieldErrors.message}
+                    </span>
+                  )}
                 </div>
-                <button type="submit" className="submit-inquiry-btn" disabled={state.submitting}>
-                  {state.submitting ? "SENDING..." : "SUBMIT INQUIRY"}
+
+                <button type="submit" className="submit-inquiry-btn">
+                  SUBMIT INQUIRY
                 </button>
-                {state.succeeded && <p style={{ color: "green", marginTop: "10px", fontWeight: "bold" }}>Thanks! Your inquiry has been sent.</p>}
-                {state.error && <p style={{ color: "red", marginTop: "10px" }}>{state.error}</p>}
+                {state.succeeded && (
+                  <p style={{ color: "green", marginTop: "10px", fontWeight: "bold" }}>
+                    Opening WhatsApp to share your inquiry...{" "}
+                    <a
+                      href={state.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: "#15803d", textDecoration: "underline" }}
+                    >
+                      Click here if it didn&apos;t open
+                    </a>
+                  </p>
+                )}
                 <div className="form-disclaimer">
                   <small>• We typically respond within 24 hours.</small>
                   <small>• We respect your privacy. Your information is safe with us.</small>
@@ -3238,130 +3260,6 @@ function ContactPage({ scrollSection }) {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Careers & Job Openings Section */}
-      <section id="careers" className="contact-careers-section py-16 px-4 bg-slate-50 border-t border-slate-200">
-        <div className="contact-container max-w-7xl mx-auto">
-          <div className="mb-8">
-            <span className="contact-tag">★ CAREERS AT SALVIN INDUSTRIES</span>
-            <h2 className="section-title text-left mt-2 mb-3">Join Our Engineering Team</h2>
-            <p className="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
-              Explore current job openings, work directly with industry leaders, and advance your career in industrial automation and turnkey plant engineering.
-            </p>
-          </div>
-
-          {/* Online Recruitment Drive Banner */}
-          <div className="bg-blue-50 border border-blue-200 text-blue-950 rounded-xl p-5 shadow-xs mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div>
-              <h3 className="text-base sm:text-lg font-extrabold text-blue-950">Online Recruitment Drive is Live</h3>
-              <p className="text-xs sm:text-sm text-blue-800 mt-1 font-medium">
-                Direct candidate selection &amp; online interviews. 1-click easy application.
-              </p>
-            </div>
-            <a
-              href={GOOGLE_RECRUITMENT_FORM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2.5 rounded-lg transition text-xs sm:text-sm flex-shrink-0 shadow-xs"
-            >
-              <span>Apply Online (Google Form)</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-            </a>
-          </div>
-
-          {/* Job Listings Grid */}
-          <div className="space-y-4">
-            {jobListingsData.map((job) => (
-              <div
-                key={job.id}
-                className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:border-blue-400 transition flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
-              >
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1.5">
-                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 leading-snug">{job.title}</h3>
-                    <span className="text-[11px] font-semibold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full">{job.type}</span>
-                  </div>
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">{job.summary}</p>
-                </div>
-
-                <div className="w-full md:w-auto flex-shrink-0 pt-2 md:pt-0">
-                  <button
-                    onClick={() => setActiveJobModal(job)}
-                    className="w-full md:w-auto py-2.5 px-6 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 shadow-xs"
-                  >
-                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" strokeWidth="2" fill="none"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-                    <span>Apply Now</span>
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Application Modal */}
-        {activeJobModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-slate-950/60 backdrop-blur-xs">
-            <div
-              className="bg-white w-full max-w-lg rounded-xl shadow-2xl border border-slate-200 overflow-hidden relative"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="p-5 bg-slate-100 border-b border-slate-200 text-slate-900 relative">
-                <button
-                  onClick={() => setActiveJobModal(null)}
-                  className="absolute top-4 right-4 p-1.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 transition"
-                  aria-label="Close"
-                >
-                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                </button>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">{activeJobModal.title}</h2>
-              </div>
-              <div className="p-5 space-y-4 max-h-[60vh] overflow-y-auto">
-                <div>
-                  <h4 className="text-xs font-bold text-slate-500 uppercase mb-1">Overview</h4>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{activeJobModal.summary}</p>
-                </div>
-
-                <div>
-                  <h4 className="text-xs font-bold text-slate-500 uppercase mb-2">Key Responsibilities</h4>
-                  <ul className="space-y-1.5">
-                    {activeJobModal.responsibilities.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-xs text-slate-700">
-                        <span className="text-blue-600 font-bold">✓</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="text-xs font-bold text-slate-500 uppercase mb-2">Requirements</h4>
-                  <ul className="space-y-1.5">
-                    {activeJobModal.requirements.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-xs text-slate-700">
-                        <span className="w-1.5 h-1.5 bg-blue-600 rounded-full flex-shrink-0 mt-1.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <span className="text-xs text-slate-500 font-medium">Official Google Form</span>
-                <a
-                  href={GOOGLE_RECRUITMENT_FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2.5 rounded-lg transition text-xs sm:text-sm shadow-xs"
-                >
-                  <span>Open Google Form</span>
-                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                </a>
-              </div>
-            </div>
-          </div>
-        )}
       </section>
     </div>
   );
@@ -3444,6 +3342,12 @@ export default function App() {
       updateMetaTags(
         "Contact Us for Turnkey Projects & Machinery",
         "Get in touch with Salvin Industries for quotes, consultation, and support on industrial machineries, turnkey projects, and spares.",
+        path
+      );
+    } else if (path === "/careers" || path === "/carrier") {
+      updateMetaTags(
+        "Careers at Salvin Industries",
+        "Join our team of engineers, operations experts, and technology innovators at Salvin Industries. Explore current job openings and apply online.",
         path
       );
     } else if (path === "/supply-chain-consultant" || path === "/supply-chain-consultancy") {
@@ -3827,8 +3731,8 @@ export default function App() {
           <Route path="/turnkey-project/:projectSlug" element={<TurnkeyDetailPage />} />
           {/* <Route path="/machineries" element={<MachineriesPage machines={machines} categories={categories} subcategories={subcategories} sessionCache={sessionImageCache} loadError={machineLoadError} />} />
           <Route path="/machineries/:machineSlug" element={<MachineDetailPage machines={machines} sessionCache={sessionImageCache} />} /> */}
-          <Route path="/careers" element={<ContactPage scrollSection="careers" />} />
-          <Route path="/carrier" element={<ContactPage scrollSection="careers" />} />
+          <Route path="/careers" element={<CareersPage />} />
+          <Route path="/carrier" element={<CareersPage />} />
           <Route
             path="/admin-login"
             element={<AdminLoginPage onAdminLogin={handleAdminLogin} isAdminAuthenticated={isAdminAuthenticated} />}
