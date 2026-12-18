@@ -109,9 +109,6 @@ export default function Header({ isAdminAuthenticated, onAdminLogout }) {
               >
                 Food Consultant
               </a>
-              <NavLink to="/turnkey-project" onClick={() => { setVerticalOpen(false); setMenuOpen(false); }}>
-                Turnkey Project
-              </NavLink>
               <a
                 href="https://www.hikefnb.com"
                 onClick={() => { setVerticalOpen(false); setMenuOpen(false); }}
@@ -127,7 +124,7 @@ export default function Header({ isAdminAuthenticated, onAdminLogout }) {
             </div>
           </div>
 
-          {/* SERVICES DROPDOWN */}
+          {/* CONSULTANT DROPDOWN */}
           <div 
             className={`nav-dropdown${servicesOpen ? " open" : ""}`}
             onMouseEnter={() => { setServicesOpen(true); setVerticalOpen(false); }}
@@ -139,7 +136,7 @@ export default function Header({ isAdminAuthenticated, onAdminLogout }) {
               style={{ ...navLinkStyle, fontSize: "14px", textTransform: "uppercase", letterSpacing: "0.05em", padding: "0 10px", display: "inline-flex", alignItems: "center", gap: "4px" }}
               onClick={() => { setServicesOpen(!servicesOpen); setVerticalOpen(false); }}
             >
-              SERVICES <span style={{ fontSize: "9px" }}>▼</span>
+              CONSULTANT <span style={{ fontSize: "9px" }}>▼</span>
             </button>
             <div className="nav-dropdown-menu">
               <NavLink to="/food-business-planning-consultancy" onClick={() => { setServicesOpen(false); setMenuOpen(false); }}>
@@ -172,6 +169,7 @@ export default function Header({ isAdminAuthenticated, onAdminLogout }) {
             </div>
           </div>
 
+          <NavLink to="/turnkey-project" style={navLinkStyle} onClick={() => setMenuOpen(false)}>TURNKEY PROJECTS</NavLink>
           <NavLink to="/automation-technology" style={navLinkStyle} onClick={() => setMenuOpen(false)}>AUTOMATION &amp; TECH</NavLink>
           {/* <NavLink to="/machineries" style={navLinkStyle} onClick={() => setMenuOpen(false)}>MACHINERIES</NavLink> */}
 

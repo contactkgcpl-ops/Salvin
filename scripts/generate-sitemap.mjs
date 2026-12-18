@@ -20,6 +20,7 @@ const STATIC_PATHS = [
   "/",
   "/about",
   "/contact",
+  "/careers",
   "/vendor-registration",
   "/food-consultant",
   "/food-business-planning-consultancy",
