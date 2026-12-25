@@ -97,7 +97,7 @@ export default function Header({ isAdminAuthenticated, onAdminLogout }) {
             <button
               type="button"
               className="nav-dropdown-trigger"
-              style={{ ...navLinkStyle, fontSize: "14px", textTransform: "uppercase", letterSpacing: "0.05em", padding: "0 10px", display: "inline-flex", alignItems: "center", gap: "4px" }}
+              style={{ ...navLinkStyle, textTransform: "uppercase", letterSpacing: "0.04em", display: "inline-flex", alignItems: "center", gap: "4px" }}
               onClick={() => { setVerticalOpen(!verticalOpen); setServicesOpen(false); }}
             >
               VERTICAL <span style={{ fontSize: "9px" }}>▼</span>
@@ -133,7 +133,7 @@ export default function Header({ isAdminAuthenticated, onAdminLogout }) {
             <button
               type="button"
               className="nav-dropdown-trigger"
-              style={{ ...navLinkStyle, fontSize: "14px", textTransform: "uppercase", letterSpacing: "0.05em", padding: "0 10px", display: "inline-flex", alignItems: "center", gap: "4px" }}
+              style={{ ...navLinkStyle, textTransform: "uppercase", letterSpacing: "0.04em", display: "inline-flex", alignItems: "center", gap: "4px" }}
               onClick={() => { setServicesOpen(!servicesOpen); setVerticalOpen(false); }}
             >
               CONSULTANT <span style={{ fontSize: "9px" }}>▼</span>
@@ -177,6 +177,14 @@ export default function Header({ isAdminAuthenticated, onAdminLogout }) {
           <NavLink to="/careers" style={navLinkStyle} onClick={() => setMenuOpen(false)}>CAREERS</NavLink>
 
           <NavLink to="/contact" style={navLinkStyle} onClick={() => setMenuOpen(false)}>CONTACT US</NavLink>
+
+          <a
+            href="https://kmgmachineries.in/login"
+            className="corporate-login-btn"
+            onClick={() => setMenuOpen(false)}
+          >
+            CORPORATE LOGIN
+          </a>
         </nav>
       </div>
     </header>
